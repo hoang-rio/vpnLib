@@ -103,12 +103,24 @@ public class VPNLaunchHelper {
     public static void startOpenVpn(VpnProfile startprofile, Context context, String startReason, boolean replace_running_vpn) {
         Intent startVPN = startprofile.getStartServiceIntent(context, startReason, replace_running_vpn);
         if (startVPN != null) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
-                //noinspection NewApi
-                context.startForegroundService(startVPN);
-            else
-                context.startService(startVPN);
-
+            try {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
+                    //noinspection NewApi
+                    context.startForegroundService(startVPN);
+                else
+                    context.startService(startVPN);
+            } catch (RuntimeException e) {
+                // Android 12+ can throw ForegroundServiceStartNotAllowedException (extends
+                // IllegalStateException) when the app is in the background, e.g. from a
+                // periodic JobService keepalive. This is a best-effort restart; log and
+                // skip rather than crashing the job handler.
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+                        && e instanceof android.app.ForegroundServiceStartNotAllowedException) {
+                    VpnStatus.logWarning("Could not restart VPN in background: " + e.getMessage());
+                } else {
+                    throw e;
+                }
+            }
         }
     }
 }
