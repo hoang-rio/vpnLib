@@ -4,11 +4,10 @@ vpnLib Module for [vpngate-connector](https://github.com/hoang-rio/vpngate-conne
 
 # Source Version
 
-This module built from: https://github.com/schwabe/ics-openvpn/tree/v0.7.69
+This module is based on [OpenVPN for Android (ics-openvpn)](https://github.com/schwabe/ics-openvpn), upstream version [v0.7.69](https://github.com/schwabe/ics-openvpn/tree/v0.7.69), with project-specific modifications (Java/Kotlin code modified; JNI/build portions retained/adapted from upstream).
 
 # LICENSE
 
-This project is under GPLv3 LICENSE. It mean if you use this project or a part of this project in your project it must be open source.
+This module is distributed under **GPLv3** (see [LICENSE](LICENSE)), consistent with the VPN Gate Connector project.
 
-This project use another open source project as library detail bellow.
-* [**OpenVPN for Android**](https://github.com/schwabe/ics-openvpn) under GPLv2 LICENSE (https://github.com/schwabe/ics-openvpn/blob/master/doc/LICENSE.txt)
+Upstream ics-openvpn v0.7.69 code was provided under GPLv2 or (at your option) any later version, with special linking exceptions (including the OpenSSL linking exception and the Apache-2.0 licensed libraries linking exception). The upstream license/notice is preserved at [doc/ICS-OPENVPN-LICENSE.txt](doc/ICS-OPENVPN-LICENSE.txt). Those upstream copyright notices and exceptions are retained for the ics-openvpn-derived portions.
